@@ -1,0 +1,142 @@
+[
+  {
+    "rule_type": "user_condition",
+    "attribute": "credit_score",
+    "operator": ">=",
+    "limit": 680,
+    "unit": null,
+    "bounds": null,
+    "depends_on": null,
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample1.a",
+    "section": "SECTION 5.1 ELIGIBILITY CRITERIA:",
+    "raw_text": "Each applicant must have a credit score of at least 680."
+  },
+  {
+    "rule_type": "portfolio_limit",
+    "attribute": "coverage_amount",
+    "operator": "<=",
+    "limit": 2000000,
+    "unit": "$",
+    "bounds": null,
+    "depends_on": null,
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample1.b",
+    "section": "SECTION 5.1 ELIGIBILITY CRITERIA:",
+    "raw_text": "The maximum coverage amount for any single policy shall not exceed $2,000,000."
+  },
+  {
+    "rule_type": "user_condition",
+    "attribute": "credit_score",
+    "operator": ">=",
+    "limit": 680,
+    "unit": null,
+    "bounds": null,
+    "depends_on": {
+      "attribute": "portfolio_value",
+      "condition": "no more than 15% of total portfolio value consists of policies for applicants with credit scores between 680 and 700",
+      "override_limit": 15
+    },
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample1.c",
+    "section": "SECTION 5.1 ELIGIBILITY CRITERIA:",
+    "raw_text": "The applicant must have a credit score of at least 680, provided that no more than 15% of the total portfolio value may consist of policies for applicants with credit scores between 680 and 700.",
+    "computed_metric": {
+      "name": "is_borderline_portfolio_under_15_percent",
+      "formula": "count(policies where credit_score between 680 and 700) / total_policies * 100 <= 15",
+      "depends_on": [
+        "credit_score",
+        "total_portfolio_count"
+      ],
+      "type": "boolean",
+      "stage": "portfolio_check"
+    }
+  },
+  {
+    "rule_type": "user_condition",
+    "attribute": "debt_to_income_ratio",
+    "operator": "<=",
+    "limit": 40,
+    "unit": "%",
+    "bounds": null,
+    "depends_on": {
+      "attribute": "co_signer_credit_score",
+      "condition": "above 750",
+      "override_limit": 45
+    },
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample1.d",
+    "section": "SECTION 5.1 ELIGIBILITY CRITERIA:",
+    "raw_text": "The debt-to-income ratio shall not exceed 40%, or 45% if the applicant has a co-signer with a credit score above 750.",
+    "computed_metric": {
+      "name": "effective_dti_limit",
+      "formula": "45 if co_signer_credit_score > 750 else 40",
+      "depends_on": [
+        "debt_to_income_ratio",
+        "co_signer_credit_score"
+      ],
+      "type": "numeric",
+      "stage": "eligibility_check"
+    }
+  },
+  {
+    "rule_type": "user_condition",
+    "attribute": "payment_overdue_days",
+    "operator": "<=",
+    "limit": 30,
+    "unit": "days",
+    "bounds": null,
+    "depends_on": null,
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample1.e",
+    "section": "SECTION 5.1 ELIGIBILITY CRITERIA:",
+    "raw_text": "The applicant must not have any payment more than 30 days overdue as of the Review Date."
+  },
+  {
+    "rule_type": "user_condition",
+    "attribute": "residence",
+    "operator": "==",
+    "limit": null,
+    "unit": null,
+    "bounds": null,
+    "depends_on": null,
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample1.f",
+    "section": "SECTION 5.1 ELIGIBILITY CRITERIA:",
+    "raw_text": "The applicant must reside in the United States or its territories."
+  },
+  {
+    "rule_type": "user_condition",
+    "attribute": "annual_income",
+    "operator": ">=",
+    "limit": 35000,
+    "unit": "$",
+    "bounds": null,
+    "depends_on": {
+      "attribute": "assistance_program_enrollment",
+      "condition": "enrolled in an approved assistance program",
+      "override_limit": 25000
+    },
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample1.g",
+    "section": "SECTION 5.1 ELIGIBILITY CRITERIA:",
+    "raw_text": "No applicant shall have an annual income below $35,000, unless the applicant is enrolled in an approved assistance program, in which case the minimum income shall be $25,000.",
+    "computed_metric": {
+      "name": "effective_income_minimum",
+      "formula": "25000 if enrolled_in_assistance_program else 35000",
+      "depends_on": [
+        "annual_income",
+        "assistance_program_enrollment"
+      ],
+      "type": "numeric",
+      "stage": "eligibility_check"
+    }
+  }
+]

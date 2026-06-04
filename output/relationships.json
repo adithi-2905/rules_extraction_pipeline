@@ -1,0 +1,93 @@
+{
+  "relationships": [
+    {
+      "rule_1": "sample1.a",
+      "rule_2": "sample2.iii",
+      "type": "individual_vs_aggregate",
+      "attribute": "credit_score",
+      "note": "individual min 680 but portfolio avg must be 720 \u2014 effectively raises bar"
+    },
+    {
+      "rule_1": "sample1.c",
+      "rule_2": "sample2.iii",
+      "type": "portfolio_cap_tightens_eligibility",
+      "attribute": "credit_score",
+      "note": "15% portfolio cap on borderline 680-700 scores makes individual threshold stricter in practice"
+    },
+    {
+      "rule_1": "sample1.d",
+      "rule_2": "sample2.v",
+      "type": "individual_vs_aggregate",
+      "attribute": "debt_to_income_ratio",
+      "note": "individual max 40% but portfolio avg must be 35% \u2014 stricter in aggregate"
+    },
+    {
+      "rule_1": "sample1.b",
+      "rule_2": "sample2.ii",
+      "type": "individual_vs_portfolio_concentration",
+      "attribute": "coverage_amount",
+      "note": "individual max $2M but only 10% of portfolio can exceed $1.5M"
+    },
+    {
+      "rule_1": "sample1.b",
+      "rule_2": "sample3.b",
+      "type": "coverage_determines_fee",
+      "attribute": "coverage_amount",
+      "note": "coverage amount set in eligibility directly determines annual service fee"
+    }
+  ],
+  "lifecycle": {
+    "pre_decision": {
+      "description": "triggered on submission before any checks",
+      "rule_ids": [
+        "sample3.a"
+      ],
+      "rule_count": 1
+    },
+    "eligibility": {
+      "description": "individual applicant must satisfy all",
+      "rule_ids": [
+        "sample1.a",
+        "sample1.b",
+        "sample1.c",
+        "sample1.d",
+        "sample1.e",
+        "sample1.f",
+        "sample1.g"
+      ],
+      "rule_count": 7
+    },
+    "portfolio": {
+      "description": "portfolio limits must hold after policy added",
+      "rule_ids": [
+        "sample2.i",
+        "sample2.ii",
+        "sample2.iii",
+        "sample2.iv",
+        "sample2.v"
+      ],
+      "rule_count": 5
+    },
+    "active_policy": {
+      "description": "ongoing fees during active policy",
+      "rule_ids": [
+        "sample3.b"
+      ],
+      "rule_count": 1
+    },
+    "event_triggered": {
+      "description": "fees triggered by specific events",
+      "rule_ids": [
+        "sample3.c",
+        "sample3.d",
+        "sample3.e"
+      ],
+      "rule_count": 3,
+      "triggers": {
+        "sample3.c": "payment > 15 days overdue",
+        "sample3.d": "policy cancelled within 24 months",
+        "sample3.e": "policy lapsed > 60 days"
+      }
+    }
+  }
+}

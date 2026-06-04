@@ -1,0 +1,96 @@
+[
+  {
+    "rule_type": "portfolio_limit",
+    "attribute": "portfolio_concentration",
+    "operator": "<=",
+    "limit": 25,
+    "unit": "%",
+    "bounds": null,
+    "depends_on": null,
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample2.i",
+    "section": "SECTION 7.3 PORTFOLIO CONCENTRATION LIMITS:",
+    "raw_text": "No more than 25% of the total portfolio value shall consist of policies originating from any single state.",
+    "computed_metric": {
+      "name": "is_single_state_under_25_percent",
+      "formula": "max(count(policies by state) / total_policies * 100) <= 25",
+      "depends_on": [
+        "policy_origin_state",
+        "total_portfolio_count"
+      ],
+      "type": "boolean",
+      "stage": "portfolio_check"
+    }
+  },
+  {
+    "rule_type": "portfolio_limit",
+    "attribute": "coverage_amount",
+    "operator": "<=",
+    "limit": 10,
+    "unit": "%",
+    "bounds": null,
+    "depends_on": {
+      "attribute": "total_portfolio_value",
+      "condition": "exceeding $1,500,000",
+      "override_limit": null
+    },
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample2.ii",
+    "section": "SECTION 7.3 PORTFOLIO CONCENTRATION LIMITS:",
+    "raw_text": "No more than 10% of the total portfolio value shall consist of policies with a coverage amount exceeding $1,500,000."
+  },
+  {
+    "rule_type": "portfolio_limit",
+    "attribute": "weighted_avg_credit_score",
+    "operator": ">=",
+    "limit": 720,
+    "unit": null,
+    "bounds": null,
+    "depends_on": null,
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample2.iii",
+    "section": "SECTION 7.3 PORTFOLIO CONCENTRATION LIMITS:",
+    "raw_text": "The weighted average credit score across all policies in the portfolio shall not be less than 720.",
+    "computed_metric": {
+      "name": "is_avg_credit_score_above_720",
+      "formula": "weighted_avg(credit_score across all policies) >= 720",
+      "depends_on": [
+        "credit_score",
+        "policy_weight"
+      ],
+      "type": "boolean",
+      "stage": "portfolio_check"
+    }
+  },
+  {
+    "rule_type": "portfolio_limit",
+    "attribute": "portfolio_concentration",
+    "operator": "<=",
+    "limit": 5,
+    "unit": "%",
+    "bounds": null,
+    "depends_on": null,
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample2.iv",
+    "section": "SECTION 7.3 PORTFOLIO CONCENTRATION LIMITS:",
+    "raw_text": "No more than 5% of the total portfolio value shall consist of policies where the primary applicant is under 25 years of age."
+  },
+  {
+    "rule_type": "user_condition",
+    "attribute": "debt_to_income_ratio",
+    "operator": "<=",
+    "limit": 35,
+    "unit": "%",
+    "bounds": null,
+    "depends_on": null,
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample2.v",
+    "section": "SECTION 7.3 PORTFOLIO CONCENTRATION LIMITS:",
+    "raw_text": "The weighted average debt-to-income ratio shall not exceed 35%."
+  }
+]

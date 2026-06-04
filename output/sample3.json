@@ -1,0 +1,107 @@
+[
+  {
+    "rule_type": "fee",
+    "attribute": "processing_fee",
+    "operator": null,
+    "limit": 500,
+    "unit": "$",
+    "bounds": null,
+    "depends_on": null,
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample3.a",
+    "section": "SECTION 12.2 FEES AND CHARGES:",
+    "raw_text": "Processing Fee: A one-time fee of $500 per application, due upon submission."
+  },
+  {
+    "rule_type": "fee",
+    "attribute": "annual_service_fee",
+    "operator": null,
+    "limit": 0.35,
+    "unit": "%",
+    "bounds": null,
+    "depends_on": null,
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample3.b",
+    "section": "SECTION 12.2 FEES AND CHARGES:",
+    "raw_text": "Annual Service Fee: 0.35% per annum of the outstanding coverage amount, payable monthly."
+  },
+  {
+    "rule_type": "fee",
+    "attribute": "late_payment_fee",
+    "operator": null,
+    "limit": 2,
+    "unit": "%",
+    "bounds": {
+      "minimum": 25,
+      "maximum": 500
+    },
+    "depends_on": {
+      "attribute": "payment_overdue_days",
+      "condition": "more than 15",
+      "override_limit": null
+    },
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample3.c",
+    "section": "SECTION 12.2 FEES AND CHARGES:",
+    "raw_text": "Late Payment Fee: If any scheduled payment is more than 15 days overdue, a fee of 2% of the overdue amount shall apply, subject to a minimum of $25 and a maximum of $500.",
+    "computed_metric": {
+      "name": "late_payment_fee_amount",
+      "formula": "max(min(overdue_amount * 0.02, 500), 25)",
+      "depends_on": [
+        "overdue_amount",
+        "days_overdue"
+      ],
+      "type": "numeric",
+      "stage": "event_triggered"
+    }
+  },
+  {
+    "rule_type": "fee",
+    "attribute": "early_termination_fee",
+    "operator": null,
+    "limit": 3,
+    "unit": "months",
+    "bounds": null,
+    "depends_on": {
+      "attribute": "policy_duration",
+      "condition": "less than 24 months",
+      "override_limit": null
+    },
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample3.d",
+    "section": "SECTION 12.2 FEES AND CHARGES:",
+    "raw_text": "Early Termination Fee: If the policy is cancelled within the first 24 months, the applicant shall pay a fee equal to 3 months of the annual service fee.",
+    "computed_metric": {
+      "name": "early_termination_fee_amount",
+      "formula": "3 * (coverage_amount * 0.0035 / 12)",
+      "depends_on": [
+        "coverage_amount",
+        "months_active"
+      ],
+      "type": "numeric",
+      "stage": "event_triggered"
+    }
+  },
+  {
+    "rule_type": "fee",
+    "attribute": "reinstatement_fee",
+    "operator": null,
+    "limit": 250,
+    "unit": "$",
+    "bounds": null,
+    "depends_on": {
+      "attribute": "policy_lapse_days",
+      "condition": "more than 60",
+      "override_limit": null
+    },
+    "extraction_method": "llm",
+    "needs_review": false,
+    "rule_id": "sample3.e",
+    "section": "SECTION 12.2 FEES AND CHARGES:",
+    "raw_text": "Reinstatement Fee: $250 if the policy is reinstated after a lapse of more than 60 days."
+  }
+]
