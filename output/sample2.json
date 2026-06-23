@@ -25,14 +25,14 @@
   },
   {
     "rule_type": "portfolio_limit",
-    "attribute": "coverage_amount",
+    "attribute": "portfolio_concentration",
     "operator": "<=",
     "limit": 10,
     "unit": "%",
     "bounds": null,
     "depends_on": {
-      "attribute": "total_portfolio_value",
-      "condition": "exceeding $1,500,000",
+      "attribute": "coverage_amount",
+      "condition": "exceeding 1500000",
       "override_limit": null
     },
     "extraction_method": "llm",

@@ -6,7 +6,11 @@ from dotenv import load_dotenv
 from config import SAMPLES
 
 load_dotenv()
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+api_key=os.getenv("OPENAI_API_KEY")
+if not api_key:
+    sys.exit("Error: OPENAI_API_KEY not found in environment variables.")
+
+client = OpenAI(api_key=api_key)
 
 EXTRACTION_PROMPT = EXTRACTION_PROMPT = """
 You are a policy rule extraction expert. Your task is to extract structured rules from policy document text.
